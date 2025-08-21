@@ -1,0 +1,87 @@
+!pip install matplotlib
+# matplotlib 한글 처리
+!pip install koreanize_matplotlib
+!pip install setuptools
+
+# 라이브러리 로드
+import matplotlib.pyplot as plt
+import koreanize_matplotlib
+
+# plt.plot() : 선 차트
+# plt.bar() : 막대 차트
+
+리스트 그래프로 나타내기
+plt.plot([10,20,30,40])
+plt.show()
+
+x = [1,2,3,4]
+y = [12,43,25,15]
+g = plt.plot(x,y)
+
+딕셔너리를 그래프로 나타내기
+# plt.plot(키1, 키2, data=딕셔너리이름) 형태로
+
+dict1 = {
+    "data-x" : [1,2,3,4,5],
+    "data-y" : [2,3,5,10,8],
+}
+
+g = plt.plot("data-x", "data-y", data=dict1)
+
+타이틀 설정
+plt.title("꺽은선 그래프", fontdict={'size':20})
+g = plt.plot("data-x", "data-y", data=dict1)
+
+그리드 설정
+plt.grid(True, axis='y') <- y축기준
+g = plt.plot(x,y)
+
+plt.title("꺽은선 그래프", fontdict={'size':20})
+# 축 제목지정
+plt.xlabel('x 축', fontdict={'color' : 'red'}, loc='right')
+plt.ylabel('y 축', color="#00aa00", loc="top")
+g = plt.plot(x,y)
+
+눈금설정
+plt.plot(x,y)
+plt.xticks([1,2,3])
+g = plt.yticks([3,6,9,12])
+
+범례
+plt.plot(x,y, label="데이터")
+g = plt.legend()
+
+범례 설정 legend 안에 label주기
+plt.plot(x1,y1, color="blue")
+plt.plot(x2,y2, color="red")
+g = plt.legend(['data1', 'data2'])
+
+선 굵기
+g = plt.plot(x,y, linewidth=8)
+
+마커
+g = plt.plot(x,y, marker='o', markersize = 10)
+
+텍스트 출력
+plt.text
+
+plt.plot(x,y,marker='o')
+for idx, txt in enumerate(y):
+    plt.text(x[idx], y[idx]+0.2, txt, ha='center', color='blue')
+
+
+막대 패턴
+g = plt.bar(labels, values)
+#  print(g[0])
+g[0].set_hatch('/')
+g[1].set_hatch('x')
+g[2].set_hatch('o')
+
+원 그래프
+plt.pie()
+    values = [30,25,20,13,10,2]
+    labels = ['Python', 'Java', 'JavaScript', 'C#', 'C/C++', 'ETC']
+- plt.pie(values, labels=labels, autopct="%.1f%%", startangle=90, counterclock=False)
+
+산점도 그래프
+plt.scatter()

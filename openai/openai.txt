@@ -1,0 +1,56 @@
+python openai 라이브러리 설치
+!pip install -q openai
+
+.env 파일 라이브러리 설치
+!pip install -q python-dotenv
+
+유튜브 자막 추출 라이브러리
+!pip install youtube-transcript-api
+
+구글 번역기 라이브러리
+!pip install googletrans
+
+디플 번역기 라이브러리
+!pip install deepl
+
+------------------------------------------
+langchain - 일종의 프레임워크
+langchain 라이브러리
+!pip install -q langchain
+!pip install -q langchain-community
+!pip install -q tiktoken
+!pip install -q langchain_openai
+
+# youtube-transcript-api
+from langchain_community.document_loaders import YoutubeLoader
+# 프롬프트 작성 템플릿 제공
+from langchain.prompts import PromptTemplate
+# 긴글요약
+from langchain.chains.summarize import load_summarize_chain
+# 텍스트 분리
+from langchain.text_splitter import RecursiveCharacterTextSplitter
+# OpenAI
+from langchain_openai import ChatOpenAI
+
+load_dotenv()
+-----------------------------------------
+
+embedding
+특정 단어, 문장, 문서를 벡터로 변환하는 작업
+
+
+
+-----------------------------------------
+!pip install -q pypdf2
+!pip install -q langchain-community faiss-cpu
+# pdf 라이브러리
+from PyPDF2 import PdfReader
+
+
+---------------------------------------
+!pip install -q google-genai
+
+
+
+--------------------------------------
+!pip install streamlit 간단한 배포할때 사용

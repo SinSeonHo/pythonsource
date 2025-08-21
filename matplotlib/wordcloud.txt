@@ -1,0 +1,20 @@
+!pip install wordcloud
+
+파이썬에서 이미지 읽어오기
+
+from PIL import Image
+import numpy as np
+
+with open("./data/alice.txt") as f:
+    text = f.read()
+
+# 마스크 이미지 가져오기
+alice_mask = np.array(Image.open("./data/alice_mask.png"))
+
+wc = WordCloud(background_color='white', repeat=True, mask=alice_mask)
+wc.generate(text)
+
+plt.figure(figsize=(10,6))
+plt.axis('off')
+plt.imshow(wc, interpolation='bilinear')
+plt.show()

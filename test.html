@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>비행기 그리기 애니메이션</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f0f0f0;
+        }
+        canvas {
+            border: 2px solid #333;
+            background-color: #fff;
+        }
+    </style>
+</head>
+<body>
+    <canvas id="airplaneCanvas" width="400" height="400"></canvas>
+
+    <script>
+        const canvas = document.getElementById('airplaneCanvas');
+        const ctx = canvas.getContext('2d');
+
+        // 비행기 경로를 구성하는 선분들 (더 디테일한 버전)
+        const segments = [
+            // Fuselage (몸통)
+            { from: [100, 200], to: [350, 200] }, // Top
+            { from: [100, 220], to: [350, 220] }, // Bottom
+            { from: [100, 200], to: [80, 210] },  // Nose curve part 1
+            { from: [80, 210], to: [100, 220] },  // Nose curve part 2
+
+            // Cockpit Window (조종석 창)
+            { from: [100, 200], to: [120, 200] },
+            { from: [120, 200], to: [120, 210] },
+            { from: [120, 210], to: [110, 220] },
+            { from: [110, 220], to: [100, 220] },
+
+            // Tail Fin (꼬리 날개 - 수직)
+            { from: [320, 200], to: [300, 160] },
+            { from: [300, 160], to: [340, 160] },
+            { from: [340, 160], to: [350, 200] },
+
+            // Horizontal Stabilizer (꼬리 날개 - 수평)
+            { from: [310, 220], to: [355, 230] },
+            { from: [355, 230], to: [350, 220] },
+
+            // Main Wing (주 날개)
+            { from: [180, 200], to: [150, 140] }, // Leading edge
+            { from: [150, 140], to: [170, 140] }, // Wingtip
+            { from: [170, 140], to: [240, 200] }, // Trailing edge
+            
+            // Engine (엔진)
+            { from: [190, 205], to: [180, 225] },
+            { from: [180, 225], to: [220, 225] },
+            { from: [220, 225], to: [210, 205] },
+        ];
+
+        let currentSegmentIndex = 0;
+        let progress = 0;
+        const speed = 0.03; // 그리기 속도 (값이 클수록 빠름)
+
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = '#333';
+
+        function animate() {
+            if (currentSegmentIndex >= segments.length) {
+                return; // 모든 선분을 다 그렸으면 종료
+            }
+
+            const segment = segments[currentSegmentIndex];
+            const [startX, startY] = segment.from;
+            const [endX, endY] = segment.to;
+
+            // 현재 진행률에 따른 x, y 좌표 계산
+            const currentX = startX + (endX - startX) * progress;
+            const currentY = startY + (endY - startY) * progress;
+
+            // 선분 시작점으로 이동 (새 선분을 시작할 때만)
+            if (progress === 0) {
+                ctx.beginPath();
+                ctx.moveTo(startX, startY);
+            }
+            
+            // 계산된 좌표까지 선을 그림
+            ctx.lineTo(currentX, currentY);
+            ctx.stroke();
+
+            progress += speed;
+
+            // 현재 선분을 다 그렸으면 다음 선분으로 이동
+            if (progress >= 1) {
+                progress = 0;
+                currentSegmentIndex++;
+                // 마지막 지점까지 정확하게 그림
+                ctx.lineTo(endX, endY);
+                ctx.stroke();
+            }
+
+            requestAnimationFrame(animate);
+        }
+
+        // 애니메이션 시작
+        animate();
+    </script>
+</body>
+</html>

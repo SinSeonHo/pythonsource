@@ -1,0 +1,668 @@
+
+환경구축
+
+python 3.13.3 다운로드
+
+cmd 관리자권한으로 실행하여 가상환경 구축
+
+jdk (자바개발도구) : 자바 실행환경
+
+- 컴파일 (번역의개념)
+
+브라우저 or node : 자바스크립트 실행환경
+
+yarn add : 리액트
+
+python.exe : 파이썬 실행환경
+
+- 인터프리터 (통역의개념)
+- 코드를 한줄씩 해석하여 오류발생 시 멈춤
+- 자바스크립트와 실행방식 유사
+- 가상환경 (원본을 복제하여 새로운 환경에서 목적에맞는 라이브러리 작업 후 개발종료 시 제거)
+
+가상환경구축
+
+- c:\
+- 폴더 생성
+- 원하는 경로로 이동
+- python -m venv venv   (원본 환경에서 현재폴더로 환경을 복사함)
+- venv/Scripts 이동후 activate (가상환경활성화)
+- code 입력 시 vscode 실행
+
+extension 추가
+
+python (ms사) 설치
+
+black formatter (ms사) 설치
+
+jupyter (ms사) 설치
+
+---
+
+변수 선언
+
+타입 선언 언어 : 자바(int a= 3)
+타입 선언하지 않는 언어 : 자바스크립트(let a = 3), 파이썬
+
+자바스크립트, 자바에서 문자열 + 숫자는 연결해줌 : "12" + 10 = 1210
+파이썬에서는 TypeError: unsupported operand type(s) for +: 'int' and 'str' 에러발생
+
+파이썬 특징
+세미콜론 사용하지않음
+{} 없음 => 텝으로 처리
+
+
+마크다운 사용법(문법)
+
+# This is a H1
+## This is a H2
+### This is a H3
+#### This is a H4
+##### This is a H5
+###### This is a H6
+
+
+ctrl + enter : 현재 셀 실행
+shift + enter : 현재 셀 실행 + 다음 행 추가
+
+
+
+### 자료형
+- 숫자형 : 정수, 실수, 8진수, 16진수
+
+a = 123
+b = -134
+
+# 8진수 (0o) / 16진수 (0x)
+# c에 8진수 대입
+c = 0o177
+# == print(c)
+c
+
+# 사칙연산 : +, -, *, /, //, %
+# 자바 : 몫, / 자바스크립트, 파이썬 : 소수점까지 나옴
+# 자바스크립트, 파이썬에서 몫만 구하기
+
+## 문자열 자료형
+    - 작은따옴표, 큰따옴표
+    - 큰따옴표 3개, 작은따옴표 3개 (여러 줄 넣을 때)
+
+
+```
+- 문자열 연산
+    + : 연결
+    * : 반복
+```
+
+
+- 문자열 인덱싱과 슬라이싱(*)
+    - 인덱스 : 0(왼쪽)부터 시작, -를 붙이면 오른쪽부터 접근
+
+# 슬라이싱 [시작위치:종료위치]
+# 종료위치는 출력에 포함하지 않음
+# 위치 지정하지않으면 무조건 처음or마지막 의미
+
+
+- 문자열 포매팅
+    - %s : 문자열 (모든타입 가능)
+    - %c : 문자 1개
+    - %d : 정수
+    - %f : 부동소수
+    - %% : 문자 % 표시가능
+
+# %d, %f, %s(기본적으로 문자열에 대응하나 어떤타입이던 처리가능)
+# 여러개 처리 할 때는 () 괄호로 묶어야 함
+
+print("%s" % "h1")
+print("%10s" % "h1") # 오른쪽 정렬
+print("%-10s" % "h1") # 왼쪽 정렬
+
+
+format 함수 사용한 포매팅
+
+number = 3
+print("I eat %d apples" % number)
+print("I eat {} apples".format(number))
+print("I eat",  number,"apples")
+
+
+f 문자열 포매팅
+
+name = "홍길동"
+age = 30
+print(f"나의 이름은 {name} 입니다. 나이는 {age} 입니다.")
+print(f"나의 이름은 {name} 입니다. 나이는 {age + 1} 입니다.")
+
+문자열 관련 함수
+# 슬라이싱
+# 슬라이싱 [시작위치:종료위치]
+# 종료위치는 출력에 포함하지 않음
+# 위치 지정하지않으면 무조건 처음or마지막 의미
+
+# .count() : 지정한 문자열 개수
+# len() : 길이
+# .find(찾을문자, 시작위치(옵션)) : 지정한 문자가 처음 나온 위치 찾는 문자가 없다면 -1
+# .index() : find와 같지만 찾는 문자가 없다면 에러발생
+# .startswith() : 특정 문자로 시작하는지 여부
+# .endswith() : 특정 문자로 끝나는지 여부
+# .join() : 리스트를 일반 문자열로 변경 시 가장 많이 사용
+# .upper() : 대문자로
+# .lower() : 소문자로
+# .swapcase() : 대소문자 상호 변환
+# .lstrip() : 왼쪽 공백 제거
+# .rstrip() : 오른쪽 공백 제거
+# .strip() : 양쪽 공백 제거
+# .replace("변경대상 문자열", "원하는 문자열") : 지정문자열 원하는문자열로 변경
+# .split() : 특정 문자 기준으로 문자열 나눈 후 리스트로 반환
+# .is~ : 문자열 구성파악 true, false 로 반환
+    - .isdigit() : 문자열이 숫자로만 이루어져 있는지
+    - .isalpha() : 문자열이 알파벳으로만 이루어져 있는지
+    - .isalnum() : 알파벳 + 숫자
+    - .islower() : 소문자인지
+    - .isupper() : 대문자인지
+    - .isspace() : 공백인지
+
+
+#### 리스트
+- java / javascript 의 배열과 개념 동일
+- javascript 의 배열과 동작방식이 동일함 (데이터를 여러타입 담을 수 있음)
+
+# 리스트 생성
+# list()
+
+list1 = []
+list2 = ["a", "b", "c", 1, 2, 3]
+list3 = [1, 2, 3, 4, 5.5, 6.5]
+list4 = [1, 2, ["Life", "is", "short"]]  # 2차원 리스트
+list5 = list('34')
+
+# 리스트 요소 삭제
+del list2[1]
+print(list2)
+
+# len() : 길이
+len(list2)
+
+# 리스트 내용 출력 for 반복문사용
+for i in list2:
+    print(i, end=" ")
+
+# append(하나의요소) : 리스트 뒤에 요소 추가
+list5.append('5')
+list5.append('5', '6', '7') -> 에러발생 하나만 추가가능
+list5.append([6,7,8])
+
+
+# range(시작, 종료, 증감) : 종료를 포함안함
+
+# 1 ~ 100 사이의 숫자 중에서 짝수만 리스트로 생성
+even = []
+
+for i in range(2, 101, 2):
+    # print(i, end=" ")
+    even.append(i)
+print(even)
+
+# 리스트 원본 정렬
+sort() : 오름차순 정렬 (타입이 섞이면 불가능)
+sort(reverse=True) : 내림차순 정렬
+
+# reverse() : 리스트 거꾸로 뒤집기 (정렬의 개념아님)
+# index() : 리스트안에 특정 요소위치 확인 / 못찾으면 무조건 에러발생시킴
+# insert() : 특정 위치에 원하는 요소 삽입 (append는 무조건 맨 뒤에 삽입됨)
+# remove() : 첫번째로 나오는 특정 요소 삭제
+# pop() : 리스트 맨 마지막 요소를 리턴하고 그 요소는 삭제
+          pop(1) 이런식으로 특정 위치의 요소도 삭제가능
+# count() : 리스트에 포함된 요소의 갯수
+# extend() : 확장 / 현재 리스트 마지막에 요소를 단순히 더하기의 개념으로 추가
+
+# x in 리스트(문자열) : x 요소가 리스트(문자열)안에 포함되어있는지 여부 true/false
+              1 in [1,2,3] => True   /   1 not in [1,2,3] => False
+
+
+# 파이썬상의 조건부 표현식
+# 참일때 실행할구문 if 조건 else 거짓일때 실행할구문
+            message = "success" if score >= 60 else "fail"
+
+
+# 리스트 출력
+list1 = ["사과", "딸기", "바나나", "포도"]
+for fruit in list1:
+    print(fruit)
+
+# tuple : (0, '사과')
+for fruit in enumerate(list1):
+    print(fruit)
+
+
+# list1 의 각 요소에 *2 를 한 후 새로운 리스트로 반환
+list1 = [1,2,3,4]
+list2 = []
+
+for i in list1:
+    list2.append(i * 2)
+
+# 위 내용을 향상된 list로 표현한다면
+    list3 = [x * 2 for x in list1]
+    list3
+
+-----------------------------------------------------
+
+# tuple
+ - 리스트와 유사
+ - () 로 감싼다
+ - 튜플은 요소값 변경 불가 (삭제도 불가)
+ - 읽기만 가능
+
+
+# 튜플 생성
+
+t1 = ()
+t2 = 1,2,3
+t3 = (1,)  => 이와같이 1개의 요소만을 가질 때 반드시 , 쉼표 가져야 함
+t4 = (1,2,3)
+t5 = ('a', 'b', ('ab', 'cd'))
+
+
+### 딕셔너리
+- 자바의 map과 같은개념
+- {key:value}형태 (json과 같은구조)
+
+dict1 = {"name" : "Kim", "age":12}
+dict2 = {0 : "Kim", 1:12}
+dict3 = {"arr" : [1,2,3,4,5]}
+
+print(dict1["name"]) => 키이름을 지정해주면 원하는 값만 출력가능
+print(dict3["arr"])
+
+
+
+
+
+
+
+
+
+
+
+
+### 모듈
+- 함수, 클래스를 모아놓은 파일
+# 확장자 py 인 것은 모두 모듈임
+
+### 패키지
+- 관련있는 모듈의 집합
+
+
+
+### 예외처리
+- SystaxError : 문법 에러
+- RuntimeError : 실핼 중 발생하는 에러
+
+```
+try:
+    에러가 발생할 가능성이 있는 코드
+except NameError as e:
+    NameError 가 발생했을 때 처리할 구문
+else:
+    error 가 발생하지 않았을 경우 처리할 구문
+finally:
+    error 와 상관없이 무조건 처리할 구문
+```
+
+
+
+
+### DB연동
+- 파이썬 내장 DB : SQLite
+    - RDBMS : 테이블 형태 DB
+
+파이썬에서 외부 라이브러리 설치 및 제거
+pip install 라이브러리명 (현재 가상환경에 설치됨)
+pip uninstall 라이브러리명
+
+
+import sqlite3
+from datetime import datetime
+
+# 데이터베이스 생성
+# isolation_level=None : autocommit 하지 않기
+conn = sqlite3.connect("./test.db", isolation_level=None)
+
+# cursor : 접근할 테이블을 가리키고 있음 커서를 통해 db테이블로 접근가능
+cursor = conn.cursor()
+
+
+# 테이블 생성
+
+sql = "create table if not exists users(id integer primary key, username text, email text, phone text, website text, regdate text)"
+
+# execute() : 실행
+cursor.execute(sql)
+
+
+
+
+
+
+
+
+
+
+몽고db와 연동
+pip install pymongo
+
+
+
+
+
+
+
+
+
+
+언어별 주요사용처
+자바 : 웹개발
+파이썬 : 웹개발
+         게임개발
+         빅데이터
+           데이터 분석 - python, sql, R, ...
+           데이터 수집(openAPI, 웹 크롤링)
+           
+
+
+크롤링
+
+urllib => 파이썬에서 웹에 접근할수있는 기본 라이브러리
+
+파일 다운로드
+# urlretrieve()
+# 요청하는 url 정보를 로컬파일로 저장
+
+크롤링 후에는 데이터를 정리할 것
+ex) html 태그 등
+
+다음 2가지 외부 라이브러리 설치필요
+
+pip install requests
+- urllib 대용으로 많이사용됨
+
+pip install fake_useragent
+- 헤더정보중 useragent에 파이썬이아닌 브라우저정보를 넣어 서버를 속여 크롤링하기위함
+
+pip install beautifulsoup4
+- requests로 받아온 내용을 파싱하는 용도로 사용
+- from bs4 import BeautifulSoup
+
+
+# 요소 찾기
+# 1. 태그명 이용
+# 2. 문서의 구조를 이용한 요소 찾기
+# 3. find~~ 이용 (자바스크립트의 document.queryselector와 같은개념)
+    - find("태그명", "속성") / find_all() 이 두개가 가장 많이 사용됨
+    
+    - find()
+
+    # ID로 찾기
+    soup.find("div", id="main-container")
+    # 클래스(class)로 찾기
+    soup.find("p", class_="description")
+    # name 속성으로 찾기
+    soup.find("input", name="username")
+    # href 속성으로 찾기
+    soup.find("a", href="https://example.com")
+    # data 속성으로 찾기
+    soup.find("div", attrs={"data-id": "1234"})
+    # 여러 속성 같이 사용
+    soup.find("input", attrs={"type": "text", "placeholder": "이름 입력"})
+    
+    - find_all() : list로 반환됨
+
+    - select() : css선택자 사용
+    - select_one() : css선택자 사용
+
+
+
+
+
+
+
+    excel 엑셀 라이브러리 설치
+    - pip install openpyxl
+
+
+
+    selenium request로 처리불가능한 동적인 데이터를 직접 브라우저에 접근하여 처리
+    - pip install selenium
+
+
+    flask
+    - pip install flask
+
+
+
+    파이썬 라이브러리 pandas
+    - pip install pandas
+
+    import pandas as pd
+    import seaborn as sns
+    import numpy as np   # 과학계산 및 수학계산용 라이브러리
+
+    ### pandas에서 사용하는 데이터 구조
+    - 1. Series
+        # Series(data, index, dtype, name)
+        # data : [], dict, ...
+        series = pd.Series([70,60,90])
+        series = pd.Series({"a":1, "b":2, "c":3})
+        series = pd.Series([70,60,90], index=["국어", "영어", "수학"])
+
+        # 조회 : index
+            print(series.index)
+            print(series.values)
+            print(series.name)
+        # dtype : datatype, object(str 포함)
+        # 구조파악 : shape : 행, 열
+            print(series.shape)
+        # 수정
+            series.index = ['미술', '음악', '체육']
+            series
+
+        
+    - 2. DataFrame
+
+    데이터프레임 : series 모아놓은 구조
+        행, 열로 구성됨
+
+        friend_dict_list = [
+            {
+                "name" : "John",
+                "age" : 25,
+                "job" : "student"
+            },
+            {
+                "name" : "Nate",
+                "age" : 35,
+                "job" : "teacher"
+            },
+            {
+                "name" : "Jenny",
+                "age" : 30,
+                "job" : "developer"
+            },
+        ]
+        
+        friend_df = pd.DataFrame(friend_dict_list)
+        friend_df
+
+            name	age	job
+            0	John	25	student
+            1	Nate	35	teacher
+            2	Jenny	30	developer
+
+
+        dict1 = {"국어":[15,25,35,45,55,65],
+                "영어":[45,25,35,75,25,65],
+                "수학":[75,25,37,47,55,65]}
+        student_df = pd.DataFrame(dict1)
+        student_df
+
+        
+              국어 영어	수학
+            0	15	45	75
+            1	25	25	25
+            2	35	35	37
+            3	45	75	47
+            4	55	25	55
+            5	65	65	65
+
+    조회
+    .index : 열
+    .column : 행
+    .values : 실제 값 조회
+    .dtypes : 데이터 타입조회
+    .name | ["컬럼명"] : 특정컬럼조회
+    
+    컬럼 추가
+    friend_df["주소"] = ["서울", "경기", "부산"]
+
+    행 추가
+    friend_df.loc["p4"] = ["Tom", 34, "teacher", "대전"]
+
+    삭제
+    .drop("삭제할필드명", axis=0 or 1, inplace=True)
+    axis 0은 행, 1은 열
+
+    .drop_duplicates() : 중복제거 / 그냥하면 반영안됨
+    .drop_duplicates(inplace=True) 이렇게해야 원본에 반영됨
+
+    앞에서 5행 조회
+    .head(원하는갯수) 기본이 5개
+
+    뒤에서 5행 조회
+    .tail(원하는갯수) 기본이 5개
+
+    .nlargest(원하는갯수, "컬럼명") : 컬럼기준 값이 가장 큰 n개 행 조회
+    .nsmallest(원하는갯수, "컬럼명") : 컬럼기준 값이 가장 작은 n개 행 조회
+
+    .sample(원하는갯수) : 원하는갯수만큼 임의로 추출
+
+    여러 칼럼, 행을 조회할때는 []를 두번 사용
+    sample_df[["대리점", "금월", "총 판매수량"]]
+    sample_df.loc[[2,4]]
+
+    iloc[행,열] : 행, 열의 index 값 이용 (마지막 값 미포함)
+    - sample_df.iloc[0:5, [1, 4, 6]]
+
+    .loc[행,열] : 행, 열의 label 값, boolean 값 이용 (마지막 값 포함)
+    - sample_df.loc[0:5, ["대리점", "금월", "총 판매수량"]]
+
+    # &(and), |(or), ~(값을 반전 (True ↔ False)), ^(서로 다르면 참)
+    # <, >, <=, >=, ==, !=(not equal)
+    # isnull(), notnull()
+
+    .dropna() : 결측데이터 None 제거
+    .fillna(값) : 특정한 값으로 채우기
+
+    .value_counts() : 종류별 데이터 갯수
+        iris_df['species'].value_counts()
+
+    .unique() : 중복 제외한 값 출력
+    .nunique() : unique한 요소의 갯수
+
+    .describe() : 기술통계요약 => 기본적으로 숫자 칼럼만 해줌
+    .info() : DataFrame의 요약 정보를 출력하는 함수로, 행/열 수, 각 열의 데이터 타입, null 여부
+    .sum()
+    .count()
+    .mean() : 평균
+    .median(numeric_only=True) : 중앙값
+    .quantile() : 4분위 수
+    .max, min()
+    .var() : 분산
+    .std() : 표준편차
+
+
+
+    # concat() : 기본적으로 위 아래 연결 / 칼럼이 일치하지않으면 NaN값으로 채워짐
+        - concat([df1, df2],axis=1) 지정시 옆으로 연결가능
+    # merge() : sql의 join과 같은 개념
+
+
+
+
+    타이타닉 데이터 분석해보기
+
+    # 타이타닉 데이터셋 로드
+    titanic_df = sns.load_dataset('titanic')
+
+    데이터 탐색
+    - titanic_df.info()
+
+    # 행, 열 갯수
+    - titanic_df.shape
+
+    # 기술통계요약
+    - titanic_df.describe()
+
+    # null 데이터 합계
+    - titanic_df.isnull().sum()
+
+    # null 누락된 값 제외한 기술통계요약 정보
+    - titanic_df.dropna().describe()
+
+    자바스크립트 d3 js / chart js 등을 이용해 차트 화면출력가능
+
+    # mpg 컬럼을 기준으로 정렬하기
+    # 기본설정은 오름차순
+    df.sort_values('mpg')
+
+    # mpg 컬럼을 기준으로 정렬하기 - 내림차순
+    df.sort_values('mpg', ascending=False)
+
+    # model_year 컬럼명 변경
+    df.rename(columns={"model_year":"year"})
+
+    # 컬럼명 여러개 한번에 변경
+    df.columns = ['', '', '', ...]
+
+    # index를 컬럼으로 만들어서 추가
+    df.reset_index()
+
+    # index를 기준으로 정렬
+    df.sort_index()
+    df.sort_index(ascending=False)
+
+    # mpg, model_year 컬럼 삭제 원본반영x
+    df.drop(["mpg", "model_year"], axis=1)
+    df.drop(columns=['mpg', 'model_year'])
+
+
+    # 년도를 index로 생성하기
+    # reset_index()의 반대
+    df.set_index("년도")
+
+    # 함수적용
+    apply(np.)
+    apply(사용자 정의함수)
+    apply(lambda)
+    apply() : (데이터프레임만가능)
+
+    map() 
+    
+    applymap() 
+
+
+    groupby("칼럼명").집계함수()
+
+    
+    numpy 배열 생성 함수
+    np.arange(10) : 0~9까지 array생성
+    np.zeros(n, dtype='int64') : 리스트를 n개의 0으로 채워줌
+    - np.zeros((2,3), dtype='int64') (2차원도가능)
+    - np.zeros((3,2,3), dtype='int64')
+    np.ones(n, dtype='int64') : 리스트를 n개의 1로 채워줌
+
+    # 단위행렬
+    np.eye(3)
+
+    # 범위내에 균등하게 분할된 값을 정해진갯수만큼 반환
+    np.linspace(1,10,5)
